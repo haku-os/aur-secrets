@@ -8,6 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/../lib/lib-frase.sh"
 # shellcheck source=../lib/paths.sh
 source "$SCRIPT_DIR/../lib/paths.sh"
+: "${aur_secrets_root:=/}"
 
 EXPORT_STAGING="${AUR_SECRETS_EXPORT_STAGING:-}"
 ENCRYPTED_FILE="${AUR_SECRETS_BUNDLE:-}"

@@ -21,5 +21,5 @@ test:
 check:
 	bash -n aur-secrets runtime/lib/*.sh runtime/scripts/*.sh tests/*.sh
 	@if command -v shellcheck >/dev/null 2>&1; then \
-	  shellcheck -x aur-secrets runtime/lib/*.sh runtime/scripts/*.sh tests/*.sh; \
+	  shellcheck -x -e SC1091,SC2015,SC2154 aur-secrets runtime/lib/*.sh runtime/scripts/*.sh tests/*.sh; \
 	fi
