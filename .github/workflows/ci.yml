@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar dependencias
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends age python3 tar gzip shellcheck
+      - name: Verificar sintaxis y pruebas
+        run: |
+          chmod +x aur-secrets runtime/scripts/*.sh tests/*.sh
+          make check
+          make test
+          stage="$(mktemp -d)"
+          make DESTDIR="$stage" install
+          test -x "$stage/usr/bin/aur-secrets"
+          rm -rf "$stage"
