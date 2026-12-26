@@ -1,0 +1,12 @@
+{
+  "name": "aur-secrets",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "AUR_SECRETS_TEST=1 node --test src/menu.test.ts",
+    "start": "AUR_SECRETS_TEST=1 node src/menu.ts"
+  },
+  "dependencies": {
+    "tui": "^0.2.1"
+  }
+}

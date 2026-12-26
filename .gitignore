@@ -1,0 +1,5 @@
+node_modules/
+bin/
+*.tar.gz
+*.age
+.cache/
